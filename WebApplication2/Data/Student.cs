@@ -19,7 +19,7 @@ namespace IE3_P1.Data
         [Required]
         public Gender Gender { get; set; }
 
-        public int CourseId { get; set; }
+        public int? CourseId { get; set; }
 
         public Course? Course { get; set; }
     }

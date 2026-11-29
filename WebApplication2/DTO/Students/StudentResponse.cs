@@ -8,6 +8,6 @@ namespace IE3_P1.DTO.Students
         public string Name { get; set; } = default!;
         public string Email { get; set; } = default!;
         public Gender Gender { get; set; }
-        public int CourseId { get; set; }
+        public int? CourseId { get; set; }
     }
 }

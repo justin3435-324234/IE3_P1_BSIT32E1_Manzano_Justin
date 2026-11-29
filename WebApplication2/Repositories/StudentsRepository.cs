@@ -48,12 +48,16 @@ namespace IE3_P1.Repositories
 
         public async Task<CreateStudentResponse> CreateAsync(CreateStudentRequest dto)
         {
+            int? courseId = null;
+            if (dto.CourseId > 0 && await _context.Courses.AnyAsync(c => c.Id == dto.CourseId))
+                courseId = dto.CourseId;
+
             var entity = new Student
             {
                 Name = dto.Name,
                 Email = dto.Email,
                 Gender = dto.Gender,
-                CourseId = dto.CourseId
+                CourseId = courseId
             };
 
             await _context.Students.AddAsync(entity);
